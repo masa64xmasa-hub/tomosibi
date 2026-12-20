@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tomoshibi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: INVITE_CODE
+        sync: false   # 合言葉
+      - key: DATABASE_URL
+        sync: false   # NeonのConnection string
