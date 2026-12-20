@@ -7,7 +7,5 @@ services:
     startCommand: node server.js
     healthCheckPath: /healthz
     envVars:
-      - key: INVITE_CODE
-        sync: false   # 合言葉
       - key: DATABASE_URL
-        sync: false   # NeonのConnection string
+        sync: false   # Supabaseの接続文字列（Session pooler）

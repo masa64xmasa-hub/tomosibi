@@ -6,9 +6,9 @@ const { Pool } = require('pg');
 const PORT = process.env.PORT || 3000;
 const CODE = process.env.INVITE_CODE;
 const DB_URL = process.env.DATABASE_URL;
-const MAX_MEMBERS = +process.env.MAX_MEMBERS || 20;
+const MAX_MEMBERS = +process.env.MAX_MEMBERS || (CODE ? 20 : 500);
 const TZ = process.env.TZ_NAME || 'Asia/Tokyo';
-if (!CODE || !DB_URL) { console.error('INVITE_CODE and DATABASE_URL are required'); process.exit(1); }
+if (!DB_URL) { console.error('DATABASE_URL is required'); process.exit(1); }
 
 const H = 3600000, BASE = 48 * H, EXT = 24 * H, KEEP = 3;
 const ICONS = ['tulip', 'cup', 'phones', 'leaf', 'moon', 'star'];
@@ -73,6 +73,7 @@ app.set('trust proxy', 1);
 app.use(express.json({ limit: '2kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/healthz', (req, res) => res.send('ok'));
+app.get('/api/config', (req, res) => res.json({ open: !CODE }));
 
 const auth = wrap(async (req, res, next) => {
   const token = (req.headers.authorization || '').replace(/^Bearer /, '');
@@ -85,7 +86,7 @@ const auth = wrap(async (req, res, next) => {
 app.post('/api/join', wrap(async (req, res) => {
   if (limited(req.ip)) return res.status(429).json({ error: '時間をおいて試してください' });
   const { code, name, icon } = req.body || {};
-  if (!same(code || '', CODE)) return res.status(403).json({ error: '合言葉が違います' });
+  if (CODE && !same(code || '', CODE)) return res.status(403).json({ error: '合言葉が違います' });
   const n = String(name || '').trim().slice(0, 12);
   if (!n) return res.status(400).json({ error: '名前を入力してください' });
   if (!ICONS.includes(icon)) return res.status(400).json({ error: 'アイコンを選んでください' });
