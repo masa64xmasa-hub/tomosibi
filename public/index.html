@@ -6,62 +6,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#fbf6ee;--card:#fff;--tx:#3a2f25;--sub:#8a7a68;--acc:#e8912d;--line:#eadfce;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#17130f;--card:#241d16;--tx:#f1e6d6;--sub:#a39380;--acc:#f5a742;--line:#3a3025}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#241d16;--tx:#f1e6d6;--sub:#a39380;--acc:#f5a742;--line:#3a3025}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#241d16;--tx:#f1e6d6;--sub:#a39380;--acc:#f5a742;--line:#3a3025}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
-main{max-width:560px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:4px 0 2px}.sub{color:var(--sub);font-size:13px;margin:0 0 14px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+main{max-width:600px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}.sub{color:var(--sub);font-size:13px;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap;position:relative}
 .chip.on{background:var(--acc);color:#2a1a05;border-color:var(--acc)}
-.tabs,.icons,.top{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap;align-items:center}
-.top{justify-content:space-between}
+.tabs{display:flex;gap:6px;margin:10px 0;overflow-x:auto;padding-bottom:4px}
+.icons{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.dot{position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:#d9402c}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
 input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--tx);font:inherit;padding:8px 10px;margin-bottom:8px;outline:none}
-textarea{resize:none;min-height:60px;border:0;padding:0}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub)}
+textarea{resize:none;min-height:60px}
+#ta{border:0;padding:0;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sub);flex-wrap:wrap}
 button.go{background:var(--acc);color:#2a1a05;border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
 button.go:disabled{opacity:.4;cursor:default}
-.post{transition:opacity .3s}
+button.sm{background:none;border:0;color:var(--sub);font-size:12px;cursor:pointer;padding:4px 6px}
+button.sm:disabled{opacity:.5;cursor:default}
+button.danger{color:#c0392b}
 .name{font-weight:700;font-size:14px}.time{color:var(--sub);font-size:12px;margin-left:6px}
 .txt{margin:6px 0 10px;white-space:pre-wrap;word-break:break-word}
+.tag{border:0;background:none;color:var(--acc);font:inherit;cursor:pointer;padding:0}
+.photo{margin:0 0 10px}.photo img{max-width:100%;border-radius:10px;display:block}
+.ph{height:120px;border-radius:10px;background:var(--line)}
 .bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:10px}
 .bar i{display:block;height:100%;background:var(--acc)}
 .light{border:1px solid var(--acc);background:transparent;color:var(--tx);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:14px}
 .light.lit{background:var(--acc);color:#2a1a05}
 .light:disabled{opacity:.5;cursor:default}
-.by{font-size:12px;color:var(--sub);margin-left:8px}
+.by,.soon{font-size:12px;color:var(--sub);margin-left:8px}
+.soon{color:#c0392b}
 .keep{border-color:var(--acc);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 35%,transparent)}
+.cm{font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
+.cm b{font-size:13px}
 .empty{text-align:center;color:var(--sub);padding:30px 0}
 .msg{color:#c0392b;font-size:13px;min-height:18px;margin-bottom:6px}
-.link{background:none;border:0;color:var(--sub);font-size:12px;cursor:pointer;text-decoration:underline}
+.note{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.note.new{font-weight:700}
 .ic{width:1.15em;height:1.15em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.prev{position:relative;margin:6px 0}.prev img{max-width:160px;border-radius:8px;display:block}
+h2{font-size:15px;margin:14px 0 6px}
 </style>
 </head>
 <body>
 <main>
 <h1><span id="logo"></span> ともしび</h1>
-<p class="sub">投稿は灯り。時間がたつと弱まり、仲間が灯すと長く残る。数字はどこにも出ません。</p>
+<p class="sub">投稿は灯り。時間がたつと弱まり、仲間が灯すと長く残る。</p>
 <div class="msg" id="msg"></div>
 
-<div id="join" class="box" style="display:none">
-<input id="code" placeholder="合言葉" autocomplete="off">
-<input id="nm" maxlength="12" placeholder="あなたの名前">
-<div class="icons" id="icons"></div>
-<button class="go" id="joinBtn">はいる</button>
-</div>
+<section id="auth" hidden>
+ <div class="tabs"><button class="chip on" data-am="login">ログイン</button><button class="chip" data-am="join">はじめて参加</button></div>
+ <div class="box">
+  <input id="name" maxlength="12" placeholder="名前" autocomplete="username">
+  <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="暗証番号（数字4〜8桁）" autocomplete="current-password">
+  <input id="code" placeholder="合言葉" style="display:none">
+  <div id="joinOnly" hidden><div class="sub">アイコンを選ぶ</div><div class="icons" id="aicons"></div></div>
+  <button class="go" id="go">ログイン</button>
+  <p class="sub" style="margin-top:10px">暗証番号を忘れると復旧できません。覚えやすく、他人に推測されにくい数字にしてください。</p>
+ </div>
+</section>
 
-<div id="app" style="display:none">
-<div class="top"><span id="me" class="name"></span><button class="link" id="out">ログアウト</button></div>
-<div class="tabs"><button class="chip on" id="t1">灯り</button><button class="chip" id="t2">思い出</button></div>
-<div id="compose" class="box">
-<textarea id="ta" maxlength="140"></textarea>
-<div class="row"><span id="cnt">0/140</span><button class="go" id="send">灯をともす</button></div>
-</div>
-<div id="feed"></div>
-</div>
+<section id="app" hidden>
+ <div class="tabs" id="tabs"></div>
+ <div id="compose" class="box">
+  <div class="sub" id="prompt"></div>
+  <textarea id="ta" maxlength="140"></textarea>
+  <div id="prevBox"></div>
+  <div class="row">
+   <span><span id="cnt">0/140</span> <button class="sm" id="photoBtn"></button><input type="file" id="file" accept="image/*" hidden></span>
+   <button class="go" id="send">灯をともす</button>
+  </div>
+ </div>
+ <div id="tools"><input id="search" placeholder="検索（言葉・名前・#タグ）"><div class="filter" id="filter"></div></div>
+ <div id="list"></div>
+</section>
 </main>
 <script>
-var IC={
+const IC={
  candle:'<path d="M12 2c2 2.5 2 4 0 5.5-2-1.5-2-3 0-5.5z"/><rect x="8" y="10" width="8" height="11" rx="1"/><path d="M12 8v2"/>',
  flame:'<path d="M12 3c3 3.5 5 6 5 9.5a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8z"/>',
  tulip:'<path d="M12 21v-8M12 13c-3-1-4-3-4-6 1 1 2 1.5 4 1.5S15 8 16 7c0 3-1 5-4 6zM8.5 20c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/>',
@@ -69,72 +95,216 @@ var IC={
  phones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
  leaf:'<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l8-8"/>',
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
- star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
-function ic(k){return '<svg class="ic" viewBox="0 0 24 24">'+(IC[k]||'')+'</svg>'}
-var H=3600000,TOKEN=null,S=null,tab=1,pick="tulip";
-try{TOKEN=localStorage.getItem("tomoshibi_token")}catch(e){}
-function $(i){return document.getElementById(i)}
-function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function ago(ms){var h=Math.floor(ms/H);return h<1?"さっき":h<24?h+"時間前":Math.floor(h/24)+"日前"}
-function say(t){$("msg").textContent=t||""}
-function api(m,u,b){
- return fetch(u,{method:m,headers:{"Content-Type":"application/json","Authorization":"Bearer "+(TOKEN||"")},body:b?JSON.stringify(b):undefined})
- .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.error||"エラー");e.status=r.status;throw e}return j})});
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ cat:'<path d="M5 20V8l3 2.5h8L19 8v12z"/><path d="M9.5 14h.01M14.5 14h.01M11 17c.7.5 1.3.5 2 0"/>',
+ fish:'<path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z"/><path d="M7.5 11h.01"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ cloud:'<path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18z"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ photo:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="1.8"/><path d="M4 18l5-4 4 3 3-2 4 3"/>'
+};
+const ICONS=['tulip','cup','phones','leaf','moon','star','cat','fish','sun','cloud'];
+const ic=k=>'<svg class="ic" viewBox="0 0 24 24">'+(IC[k]||'')+'</svg>';
+const $=i=>document.getElementById(i);
+const H=3600000;
+let TOKEN=null,S=null,tab='feed',mode='login',pick='tulip',mePick=null,filterU=null,filterTag=null,qs='',img=null,open={},cache={},pending={},cfg={open:false};
+try{TOKEN=localStorage.getItem('tomoshibi_token')}catch(e){}
+
+function applyTheme(t){if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')}
+let theme=null;try{theme=localStorage.getItem('tomoshibi_theme')}catch(e){}applyTheme(theme);
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=ms=>{const h=Math.floor(ms/H);return h<1?'さっき':h<24?h+'時間前':Math.floor(h/24)+'日前'};
+const say=t=>{$('msg').textContent=t||''};
+const linkTags=s=>esc(s).replace(/#([^\s#&<>"]{1,20})/g,'<button class="tag" data-tag="$1">#$1</button>');
+
+async function api(m,u,b){
+ const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(TOKEN||'')},body:b?JSON.stringify(b):undefined});
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error(j.error||'エラー');e.status=r.status;throw e}
+ return j;
 }
-function refresh(){
- if(!TOKEN){showJoin();return}
- api("GET","/api/state").then(function(d){S=d;say("");render()}).catch(function(e){
-  if(e.status===401){logout()}else{say("通信できません。しばらくして再読み込みしてください。")}
+const act=(p)=>p.then(()=>refresh()).catch(e=>say(e.message));
+
+/* ---------- auth ---------- */
+function iconChips(sel,attr){return ICONS.map(k=>'<button class="chip'+(k===sel?' on':'')+'" '+attr+'="'+k+'">'+ic(k)+'</button>').join('')}
+function showAuth(){
+ $('app').hidden=true;$('auth').hidden=false;
+ document.querySelectorAll('[data-am]').forEach(b=>b.classList.toggle('on',b.dataset.am===mode));
+ $('joinOnly').hidden=mode!=='join';
+ $('aicons').innerHTML=iconChips(pick,'data-ai');
+ $('code').style.display=(mode==='join'&&!cfg.open)?'':'none';
+ $('go').textContent=mode==='join'?'参加する':'ログイン';
+ $('pin').autocomplete=mode==='join'?'new-password':'current-password';
+}
+function logout(){TOKEN=null;S=null;try{localStorage.removeItem('tomoshibi_token')}catch(e){}mode='login';showAuth()}
+function setToken(t){TOKEN=t;try{localStorage.setItem('tomoshibi_token',t)}catch(e){}}
+
+/* ---------- data ---------- */
+async function refresh(quiet){
+ if(!TOKEN){showAuth();return}
+ try{
+  S=await api('GET','/api/state');say('');
+  const a=document.activeElement;
+  if(quiet&&a&&/INPUT|TEXTAREA/.test(a.tagName)&&$('app').contains(a))return;
+  if(quiet&&tab==='me')return;
+  render();
+ }catch(e){if(e.status===401)logout();else say('通信できません。しばらくして再読み込みしてください。')}
+}
+
+/* ---------- views ---------- */
+function render(){
+ $('auth').hidden=true;$('app').hidden=false;
+ const T=[['feed','灯り'],['follow','フォロー'],['mem','思い出'],['people','みんな'],['notes','お知らせ'],['me','わたし']];
+ $('tabs').innerHTML=T.map(t=>'<button class="chip'+(tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+(t[0]==='notes'&&S.unread?'<span class="dot"></span>':'')+'</button>').join('');
+ $('compose').style.display=tab==='feed'?'':'none';
+ $('tools').style.display=(tab==='feed'||tab==='follow'||tab==='mem')?'':'none';
+ $('prompt').textContent='今日のお題：'+S.prompt;
+ $('ta').disabled=S.posted;$('send').disabled=S.posted;$('photoBtn').disabled=S.posted;
+ $('ta').placeholder=S.posted?'今日はもう灯をともしました。また明日。':'今日の一言（1日1回・140字まで）';
+ $('photoBtn').innerHTML=ic('photo')+' 写真';
+ $('prevBox').innerHTML=img?'<div class="prev"><img src="'+img+'"><button class="sm" data-act="rmimg">写真をやめる</button></div>':'';
+ const f=[];
+ if(filterU){const m=byId()[filterU];f.push('<button class="chip on" data-act="clrU">'+esc(m?m.n:'?')+' ×</button>')}
+ if(filterTag)f.push('<button class="chip on" data-act="clrTag">#'+esc(filterTag)+' ×</button>');
+ $('filter').innerHTML=f.join('');
+ $('list').innerHTML=tab==='people'?viewPeople():tab==='notes'?viewNotes():tab==='me'?viewMe():viewPosts();
+ loadImgs();
+}
+const byId=()=>Object.fromEntries(S.members.map(m=>[m.id,m]));
+
+function viewPosts(){
+ const by=byId(),fol=new Set(S.members.filter(m=>m.following).map(m=>m.id));
+ let l=S.posts;
+ if(filterU)l=l.filter(p=>p.u===filterU);
+ else if(tab==='feed')l=l.filter(p=>!p.k);
+ else if(tab==='mem')l=l.filter(p=>p.k);
+ else if(tab==='follow')l=l.filter(p=>fol.has(p.u));
+ if(filterTag)l=l.filter(p=>p.t.includes('#'+filterTag));
+ if(qs){const k=qs.toLowerCase();l=l.filter(p=>p.t.toLowerCase().includes(k)||((by[p.u]||{}).n||'').toLowerCase().includes(k))}
+ if(!l.length)return '<div class="empty">'+(tab==='mem'?'まだ思い出はありません。3人が灯すと残ります。':tab==='follow'?'フォロー中の人の灯りはありません。「みんな」から探せます。':'いまは灯りがありません。')+'</div>';
+ return l.map(card).join('');
+}
+function card(p){
+ const u=byId()[p.u]||{n:'退会した人',e:'star'},own=p.u===S.me.id;
+ const op=p.k?1:(0.4+0.6*p.ratio);
+ const label=p.k?ic('flame')+' 思い出に':p.mine?ic('candle')+' 灯した':own?ic('candle')+' 自分の灯り':ic('candle')+' 灯す';
+ const by=own&&p.by&&p.by.length?'<span class="by">灯した人：'+p.by.map(ic).join(' ')+'</span>':'';
+ const soon=!p.k&&p.ratio<0.25?'<span class="soon">もうすぐ消えます</span>':'';
+ let cm='';
+ if(open[p.id]){
+  const by2=byId();
+  cm='<div>'+p.comments.map(c=>{const w=by2[c.u]||{n:'退会した人',e:'star'};
+   return '<div class="cm"><b>'+ic(w.e)+' '+esc(w.n)+'</b> '+esc(c.t)+' <span class="time">'+ago(c.age)+'</span>'+((c.u===S.me.id||own)?' <button class="sm danger" data-cd="'+c.id+'">削除</button>':'')+'</div>'}).join('')
+   +'<div class="row" style="margin-top:6px"><input id="c-'+p.id+'" data-cin="'+p.id+'" maxlength="80" placeholder="返信（80字まで）" style="margin:0;flex:1"><button class="go" data-cs="'+p.id+'">送る</button></div></div>';
+ }
+ return '<div class="box'+(p.k?' keep':'')+'" style="opacity:'+op.toFixed(2)+'">'
+ +'<div><span class="name">'+ic(u.e)+' '+esc(u.n)+'</span><span class="time">'+ago(p.age)+'</span>'+soon+'</div>'
+ +'<div class="txt">'+linkTags(p.t)+'</div>'
+ +(p.hasImg?'<div class="photo" data-img="'+p.id+'"><div class="ph"></div></div>':'')
+ +(p.k?'':'<div class="bar"><i style="width:'+Math.round(p.ratio*100)+'%"></i></div>')
+ +'<div class="row"><span><button class="light'+(p.mine?' lit':'')+'" data-lit="'+p.id+'"'+(own||p.mine||p.k?' disabled':'')+'>'+label+'</button>'+by+'</span>'
+ +'<span><button class="sm" data-cmt="'+p.id+'">'+ic('chat')+' 返信</button>'
+ +(own?'<button class="sm danger" data-del="'+p.id+'">削除</button>':'<button class="sm" data-rep="'+p.id+'"'+(p.reported?' disabled':'')+'>'+(p.reported?'通報済み':'通報')+'</button>')+'</span></div>'
+ +cm+'</div>';
+}
+function viewPeople(){
+ const l=S.members.filter(m=>m.id!==S.me.id);
+ if(!l.length)return '<div class="empty">まだ他のメンバーはいません。</div>';
+ return l.map(m=>'<div class="box"><div class="name">'+ic(m.e)+' '+esc(m.n)+'</div>'
+  +(m.bio?'<div class="txt" style="margin:4px 0 8px">'+esc(m.bio)+'</div>':'<div style="height:6px"></div>')
+  +'<div class="row"><span><button class="light'+(m.following?' lit':'')+'" data-fol="'+m.id+'">'+(m.following?'フォロー中':'フォロー')+'</button> <button class="sm" data-uf="'+m.id+'">投稿を見る</button></span>'
+  +'<button class="sm" data-mute="'+m.id+'">'+(m.muted?'ミュート中（解除）':'ミュート')+'</button></div></div>').join('');
+}
+function viewNotes(){
+ if(!S.notes.length)return '<div class="empty">お知らせはまだありません。</div>';
+ return '<div class="box">'+S.notes.map(n=>'<div class="note'+(n.seen?'':' new')+'">'+esc(n.text)+'<span class="time">'+ago(n.age)+'</span></div>').join('')+'</div>';
+}
+function viewMe(){
+ const cur=mePick||S.me.e;
+ return '<div class="box"><div class="name">'+ic(S.me.e)+' '+esc(S.me.n)+'</div>'
+ +'<h2>ひとこと自己紹介</h2><input id="bio" maxlength="60" value="'+esc(S.me.bio||'')+'" placeholder="60字まで">'
+ +'<h2>アイコン</h2><div class="icons">'+iconChips(cur,'data-mi')+'</div>'
+ +'<button class="go" data-act="saveMe">保存</button></div>'
+ +'<div class="box"><h2 style="margin-top:0">暗証番号を変える</h2><input id="pinOld" type="password" inputmode="numeric" maxlength="8" placeholder="今の暗証番号"><input id="pinNew" type="password" inputmode="numeric" maxlength="8" placeholder="新しい暗証番号（数字4〜8桁）"><button class="go" data-act="chgPin">変更</button></div>'
+ +'<div class="box"><h2 style="margin-top:0">その他</h2><button class="chip" data-act="theme">表示：'+(theme==='light'?'ライト':theme==='dark'?'ダーク':'自動')+'</button> <button class="chip" data-act="logout">ログアウト</button></div>'
+ +'<div class="box"><h2 style="margin-top:0">アカウントを削除</h2><div class="sub">あなたの投稿はすべて消え、元に戻せません。</div><input id="pinDel" type="password" inputmode="numeric" maxlength="8" placeholder="暗証番号"><button class="go danger" data-act="delAcc" style="background:#c0392b;color:#fff">削除する</button></div>';
+}
+
+/* ---------- images ---------- */
+function loadImgs(){
+ document.querySelectorAll('[data-img]').forEach(el=>{
+  const id=el.dataset.img;
+  if(cache[id]){el.innerHTML='<img src="'+cache[id]+'" alt="">';return}
+  if(pending[id])return;pending[id]=1;
+  api('GET','/api/posts/'+id+'/img').then(r=>{cache[id]=r.img;document.querySelectorAll('[data-img="'+id+'"]').forEach(e=>{e.innerHTML='<img src="'+r.img+'" alt="">'})}).catch(()=>{}).finally(()=>{delete pending[id]});
  });
 }
-function logout(){TOKEN=null;S=null;try{localStorage.removeItem("tomoshibi_token")}catch(e){}showJoin()}
-function showJoin(){
- $("app").style.display="none";$("join").style.display="";
- $("icons").innerHTML=Object.keys(IC).filter(function(k){return k!=="candle"&&k!=="flame"}).map(function(k){
-  return '<button class="chip'+(k===pick?' on':'')+'" data-i="'+k+'">'+ic(k)+'</button>'}).join("");
-}
-function render(){
- $("join").style.display="none";$("app").style.display="";
- $("me").innerHTML=ic(S.me.e)+" "+esc(S.me.n);
- $("t1").className="chip"+(tab===1?" on":"");$("t2").className="chip"+(tab===2?" on":"");
- $("compose").style.display=tab===1?"":"none";
- $("ta").disabled=S.posted;$("send").disabled=S.posted;
- $("ta").placeholder=S.posted?"今日はもう灯をともしました。また明日。":"今日の一言（1日1回・140字まで）";
- var byId={};S.members.forEach(function(m){byId[m.id]=m});
- var list=S.posts.filter(function(p){return tab===2?p.k:!p.k});
- if(!list.length){$("feed").innerHTML='<div class="empty">'+(tab===2?"まだ思い出はありません。3人が灯すと残ります。":"いまは灯りがありません。")+'</div>';return}
- $("feed").innerHTML=list.map(function(p){
-  var u=byId[p.u]||{n:"?",e:"star"},own=p.u===S.me.id;
-  var op=p.k?1:(0.35+0.65*p.ratio);
-  var by=own&&p.by&&p.by.length?'<span class="by">灯した人：'+p.by.map(ic).join(" ")+'</span>':"";
-  var label=p.k?ic("flame")+" 思い出に":p.mine?ic("candle")+" 灯した":own?ic("candle")+" 自分の灯り":ic("candle")+" 灯す";
-  return '<div class="box post'+(p.k?' keep':'')+'" style="opacity:'+op.toFixed(2)+'"><div><span class="name">'+ic(u.e)+" "+esc(u.n)+'</span><span class="time">'+ago(p.age)+'</span></div>'
-  +'<div class="txt">'+esc(p.t)+'</div>'
-  +(p.k?'':'<div class="bar"><i style="width:'+Math.round(p.ratio*100)+'%"></i></div>')
-  +'<button class="light'+(p.mine?' lit':'')+'" data-p="'+p.id+'"'+(own||p.mine||p.k?' disabled':'')+'>'+label+'</button>'+by+'</div>';
- }).join("");
-}
-document.addEventListener("click",function(e){
- var t=e.target.closest("button");if(!t)return;
- if(t.dataset.i){pick=t.dataset.i;showJoin()}
- if(t.dataset.p){api("POST","/api/posts/"+t.dataset.p+"/light").then(refresh).catch(function(x){say(x.message)})}
- if(t.id==="t1"){tab=1;render()}if(t.id==="t2"){tab=2;render()}
- if(t.id==="out"){logout()}
- if(t.id==="joinBtn"){
-  api("POST","/api/join",{code:$("code").value,name:$("nm").value,icon:pick}).then(function(d){
-   TOKEN=d.token;try{localStorage.setItem("tomoshibi_token",TOKEN)}catch(x){}say("");refresh();
-  }).catch(function(x){say(x.message)});
- }
- if(t.id==="send"){
-  var v=$("ta").value.trim();if(!v)return;
-  api("POST","/api/posts",{t:v}).then(function(){$("ta").value="";$("cnt").textContent="0/140";refresh()}).catch(function(x){say(x.message)});
- }
+function resize(file){return new Promise((res,rej)=>{
+ const r=new FileReader();
+ r.onload=()=>{const im=new Image();
+  im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s);
+   const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+   let qv=0.75,d=c.toDataURL('image/jpeg',qv);
+   while(d.length>330000&&qv>0.3){qv-=0.1;d=c.toDataURL('image/jpeg',qv)}
+   d.length>330000?rej(new Error('画像が大きすぎます')):res(d)};
+  im.onerror=()=>rej(new Error('画像を読み込めません'));im.src=r.result};
+ r.onerror=()=>rej(new Error('読み込みに失敗しました'));r.readAsDataURL(file)})}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.am){mode=d.am;say('');showAuth();return}
+ if(d.ai){pick=d.ai;showAuth();return}
+ if(t.id==='go'){
+  const name=$('name').value,pin=$('pin').value;
+  const p=mode==='join'?api('POST','/api/join',{name,pin,icon:pick,code:$('code').value}):api('POST','/api/login',{name,pin});
+  p.then(r=>{setToken(r.token);$('pin').value='';say('');tab='feed';refresh()}).catch(x=>say(x.message));return}
+ if(d.tab){tab=d.tab;if(tab!=='feed'&&tab!=='follow'&&tab!=='mem'){filterU=null;filterTag=null}render();
+  if(tab==='notes'&&S.unread){api('POST','/api/notes/seen').then(()=>{S.unread=0}).catch(()=>{})}return}
+ if(d.tag){filterTag=d.tag;if(tab==='people'||tab==='notes'||tab==='me')tab='feed';render();return}
+ if(d.uf){filterU=d.uf;tab='feed';render();return}
+ if(d.lit){act(api('POST','/api/posts/'+d.lit+'/light'));return}
+ if(d.cmt){open[d.cmt]=!open[d.cmt];render();return}
+ if(d.cs){const v=$('c-'+d.cs).value.trim();if(!v)return;act(api('POST','/api/posts/'+d.cs+'/comments',{t:v}));return}
+ if(d.cd){act(api('DELETE','/api/comments/'+d.cd));return}
+ if(d.del){if(confirm('この投稿を消しますか？'))act(api('DELETE','/api/posts/'+d.del));return}
+ if(d.rep){if(confirm('この投稿を通報しますか？'))act(api('POST','/api/posts/'+d.rep+'/report'));return}
+ if(d.fol){const m=byId()[d.fol];act(api('POST','/api/members/'+d.fol+'/follow',{on:!m.following}));return}
+ if(d.mute){const m=byId()[d.mute];act(api('POST','/api/members/'+d.mute+'/mute',{on:!m.muted}));return}
+ if(d.mi){mePick=d.mi;const b=$('bio')?$('bio').value:'';render();if($('bio'))$('bio').value=b;return}
+ if(t.id==='photoBtn'){$('file').click();return}
+ if(t.id==='send'){
+  const v=$('ta').value.trim();if(!v)return;
+  api('POST','/api/posts',{t:v,img}).then(()=>{$('ta').value='';$('cnt').textContent='0/140';img=null;refresh()}).catch(x=>say(x.message));return}
+ const a=d.act;if(!a)return;
+ if(a==='rmimg'){img=null;render()}
+ if(a==='clrU'){filterU=null;render()}
+ if(a==='clrTag'){filterTag=null;render()}
+ if(a==='saveMe')act(api('POST','/api/me',{bio:$('bio').value,icon:mePick||S.me.e}).then(()=>{mePick=null;say('')}));
+ if(a==='chgPin')api('POST','/api/me/pin',{oldPin:$('pinOld').value,newPin:$('pinNew').value}).then(r=>{setToken(r.token);$('pinOld').value='';$('pinNew').value='';say('暗証番号を変更しました')}).catch(x=>say(x.message));
+ if(a==='theme'){theme=theme===null?'light':theme==='light'?'dark':null;applyTheme(theme);try{theme?localStorage.setItem('tomoshibi_theme',theme):localStorage.removeItem('tomoshibi_theme')}catch(x){}render()}
+ if(a==='logout')logout();
+ if(a==='delAcc'){if(confirm('本当にアカウントを削除しますか？'))api('POST','/api/me/delete',{pin:$('pinDel').value}).then(()=>logout()).catch(x=>say(x.message))}
 });
-$("ta").addEventListener("input",function(e){$("cnt").textContent=e.target.value.length+"/140"});
-$("logo").innerHTML=ic("candle");
-fetch("/api/config").then(function(r){return r.json()}).then(function(c){if(c.open)$("code").style.display="none"}).catch(function(){});
-refresh();setInterval(function(){if(TOKEN)refresh()},20000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&TOKEN)refresh()});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing)return;
+ if(e.target.id==='pin'||e.target.id==='name')$('go').click();
+ if(e.target.dataset&&e.target.dataset.cin)document.querySelector('[data-cs="'+e.target.dataset.cin+'"]').click();
+});
+$('ta').addEventListener('input',e=>{$('cnt').textContent=e.target.value.length+'/140'});
+$('search').addEventListener('input',e=>{qs=e.target.value.trim();$('list').innerHTML=viewPosts();loadImgs()});
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{img=await resize(f);say('');render()}catch(x){say(x.message)}
+});
+
+/* ---------- start ---------- */
+$('logo').innerHTML=ic('candle');
+fetch('/api/config').then(r=>r.json()).then(c=>{cfg=c;if(!TOKEN)showAuth()}).catch(()=>{});
+if(TOKEN)refresh();else showAuth();
+setInterval(()=>{if(TOKEN)refresh(true)},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&TOKEN)refresh(true)});
 </script>
 </body>
 </html>
